@@ -1,40 +1,17 @@
-$root = "$env:APPDATA\Code\User\workspaceStorage"
-$backup = "$env:USERPROFILE\Desktop\Copilot_Chat_Recovery"
+Self Reflection
 
-$sourceIds = @(
-    "ee1e917ce9fbbcd228218aa384ff31a9",
-    "ff851abc622b2e1272cafde101cd01bc"
-)
+As this was my first review period at Standard Chartered, my primary focus was on building a strong technical foundation, understanding the organization's work culture, and adapting to the team's expectations and ways of working. I successfully completed the two-month technical bootcamp, which provided me with valuable learning opportunities, practical exposure, and an understanding of how technology is applied in real-world projects.
 
-$targetIds = @(
-    "4a6a62882d60f01bf9f1e47018b939eb",
-    "c6e13c8c3e372fbb020a5864343e373b"
-)
+Achievements and Impact:
+During the bootcamp, I gained knowledge and hands-on experience in technologies such as Spring Boot, React, Linux, and Docker. I also actively contributed to the team-based Statement Generation project, where I gained practical experience in developing application features, understanding project requirements, and integrating frontend and backend components. This experience helped me connect the concepts learned during training with their practical implementation and strengthened my understanding of the software development lifecycle.
 
-foreach ($targetId in $targetIds) {
+How I Achieved My Goals:
+I achieved my learning goals through consistent participation in training sessions, hands-on practice, and active involvement in project activities. I collaborated with my team members, shared responsibilities, discussed technical challenges, and worked together towards completing the project requirements. I also actively sought guidance and feedback from trainers and experienced team members, which helped me improve my technical understanding and approach to problem-solving. Throughout the process, I focused on maintaining code quality, following established practices, and completing assigned responsibilities.
 
-    $target = Join-Path $root "$targetId\chatSessions"
+What Went Well and What I Learned:
+Successfully completing the bootcamp and contributing to the Statement Generation project were important milestones during this review period. Working as part of a team helped me understand the importance of collaboration, communication, coordination, and collective ownership. I gained valuable insights into application development, team workflows, and the importance of integrating different technologies to build a functional solution. The experience also improved my confidence in learning new technologies, handling challenges, and working in a collaborative environment.
 
-    New-Item -ItemType Directory -Path $target -Force |
-        Out-Null
+Areas for Improvement and Future Development:
+Going forward, I aim to strengthen my technical expertise in Spring Boot and React while expanding my knowledge of Linux, Docker, and other relevant technologies. I also want to develop a deeper understanding of the business domain, application architecture, and end-to-end project workflows. Additionally, I aim to improve my problem-solving abilities, take greater ownership of assigned tasks, become more independent in handling technical challenges, and actively contribute to team goals and continuous improvements.
 
-    foreach ($sourceId in $sourceIds) {
-
-        $source = Join-Path $backup "$sourceId\chatSessions"
-
-        if (Test-Path $source) {
-
-            Get-ChildItem $source -File -Recurse |
-                ForEach-Object {
-
-                    $destination = Join-Path $target $_.Name
-
-                    if (!(Test-Path $destination)) {
-                        Copy-Item $_.FullName $destination
-                    }
-                }
-        }
-    }
-
-    Write-Host "Restored into $targetId" -ForegroundColor Green
-}
+Overall, this review period has been a valuable learning experience and an important milestone in my professional journey at Standard Chartered. Completing the bootcamp and working on the Statement Generation project have helped me build a strong foundation in both technical and collaborative skills. In the coming year, I look forward to applying my learnings, continuously developing my capabilities, taking on new responsibilities, and making meaningful contributions to my team and the organization.
